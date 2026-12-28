@@ -65,6 +65,11 @@
   .ofertas a:hover { border-color: var(--acento); }
   .ofertas small { display: block; color: var(--suave); font-size: .75rem; font-weight: 400; }
   .ofertas .monto { text-align: right; font-weight: 700; font-size: 1.15rem; }
+  .vendedores { list-style: none; margin-top: auto; }
+  .vendedores li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 4px 0; border-top: 1px solid var(--borde); font-size: .86rem; }
+  .vendedores small { color: var(--suave); margin-left: 6px; font-size: .7rem; }
+  .vendedores b { white-space: nowrap; }
+  .vendedores li:first-child { font-size: .93rem; color: #6ee787; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
   .chips span { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 10px; padding: 7px 12px; font-size: .92rem; font-weight: 600; }
   .chips small { display: block; color: var(--suave); font-weight: 400; font-size: .72rem; }
@@ -206,11 +211,10 @@
   const valor = o => o.usd ? 'US$ ' + o.usd : pesos(o.pesos);
   // p.ofertas viene ordenada de la más barata a la más cara.
   const precio = p => p.ofertas.length ? valor(p.ofertas[0]) + ' (' + p.ofertas[0].tipo.toLowerCase() + ')' : 'Sin precio';
-  const htmlPrecio = p => {
-    const o = p.ofertas[0];
-    return o ? `<p class="precio">${esc(valor(o))}</p><p class="dato">${esc(o.tienda)} · <strong>${o.tipo}</strong></p>`
-      : '<p class="precio sin-precio">Sin precio</p>';
-  };
+  // En las tarjetas, todos los vendedores juntos (la tarjeta entera ya es un enlace).
+  const listaTarjeta = p => p.ofertas.length ? `<ol class="vendedores">${p.ofertas.map(o => `
+    <li><span>${esc(o.tienda)}<small>${o.tipo}</small></span><b>${esc(valor(o))}</b></li>`).join('')}</ol>`
+    : '<p class="precio sin-precio">Sin precio</p>';
   const htmlOfertas = p => p.ofertas.length ? `<ol class="ofertas">${p.ofertas.map(o => `
     <li><a href="${esc(o.link)}" target="_blank" rel="noopener" title="${esc(o.modelo)}">
       <span><strong>${esc(o.tienda)}</strong><small>${o.tipo}</small></span>
@@ -235,7 +239,7 @@
         <h3>${esc(p.nombre)}</h3>
         <p class="dato">${p.specs.slice(0, 2).map(s => esc(s[1])).join(' · ')}</p>
         ${bajo(p) ? `<p class="bajo">${textoBajo(p)}</p>` : ''}
-        ${htmlPrecio(p)}
+        ${listaTarjeta(p)}
       </div>
     </a>`;
   const tarjetas = lista => `<div class="grilla">${lista.map(tarjeta).join('')}</div>`;

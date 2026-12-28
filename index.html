@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Componentes Buenos Aires</title>
+<link rel="icon" href="img/logo.svg">
+<style>
+  :root { --fondo:#0d1017; --tarjeta:#161b26; --borde:#262e3f; --texto:#e8ecf4; --suave:#98a2b8; --acento:#38d6c4; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--fondo); color: var(--texto); font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.55; }
+  a { color: var(--acento); }
+  [hidden] { display: none !important; }
+  .contenedor { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  header { border-bottom: 1px solid var(--borde); padding: 12px 0; position: sticky; top: 0; background: #0d1017ee; backdrop-filter: blur(8px); z-index: 1; }
+  header .contenedor { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; font-weight: 700; color: var(--texto); text-decoration: none; }
+  .logo img { width: 36px; height: 36px; }
+  .logo span { color: var(--acento); }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .9rem; }
+  nav a { color: var(--texto); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+  nav a:hover { color: var(--acento); }
+  nav a[aria-current] { color: var(--acento); border-color: var(--acento); }
+  main.contenedor { min-height: 70vh; padding-top: 28px; }
+  h1 { font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1.15; margin-bottom: 8px; }
+  h2 { font-size: 1.4rem; margin: 40px 0 16px; }
+  h3 { font-size: 1.02rem; margin: 4px 0 8px; line-height: 1.35; }
+  .suave { color: var(--suave); }
+  .grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+  .portada { background: radial-gradient(circle at 85% 20%, #38d6c433, transparent 55%), linear-gradient(135deg, var(--tarjeta), #101a24); border: 1px solid var(--borde); border-radius: 18px; padding: clamp(22px, 5vw, 52px); }
+  .portada p { margin-bottom: 20px; }
+  .boton, button { display: inline-block; font: inherit; cursor: pointer; border: 0; border-radius: 999px; background: var(--acento); color: var(--fondo); font-weight: 700; padding: 9px 18px; text-decoration: none; }
+  .categorias { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .categorias a { display: flex; flex-direction: column; gap: 6px; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; padding: 18px; color: var(--texto); text-decoration: none; font-weight: 700; }
+  .categorias svg { width: 34px; height: 34px; color: var(--acento); }
+  .categorias small { color: var(--suave); font-weight: 400; }
+  .categorias a:hover, .tarjeta:hover { border-color: var(--acento); }
+  .pestanas { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  .pestanas a { background: var(--tarjeta); border: 1px solid var(--borde); color: var(--texto); text-decoration: none; border-radius: 999px; padding: 6px 14px; font-size: .9rem; }
+  .pestanas a[aria-current] { background: var(--acento); color: var(--fondo); border-color: var(--acento); font-weight: 700; }
+  .filtros { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .filtros input, .filtros select { font: inherit; font-size: .92rem; background: var(--tarjeta); color: var(--texto); border: 1px solid var(--borde); border-radius: 10px; padding: 9px 12px; }
+  .filtros input { flex: 1; min-width: 200px; }
+  .cantidad { font-size: .85rem; margin-bottom: 14px; }
+  .tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; overflow: hidden; color: var(--texto); text-decoration: none; display: flex; flex-direction: column; transition: transform .15s, border-color .15s; }
+  .tarjeta:hover { transform: translateY(-3px); }
+  .foto { width: 100%; height: 190px; object-fit: contain; display: block; }
+  .dibujo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: radial-gradient(circle, #24304a, #151b28); color: var(--acento); }
+  .dibujo svg { width: 80px; height: 80px; }
+  .dibujo small { color: var(--suave); font-size: .75rem; }
+  .info { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
+  .categoria { color: var(--acento); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .dato { color: var(--suave); font-size: .85rem; margin-bottom: 10px; }
+  .precio { font-size: 1.35rem; font-weight: 700; margin-top: auto; }
+  .sin-precio { font-size: 1rem; color: var(--suave); }
+  .migas { font-size: .85rem; margin-bottom: 16px; }
+  .ficha { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start; }
+  .marco { border: 1px solid var(--borde); border-radius: 16px; overflow: hidden; }
+  .ficha .foto { height: 420px; }
+  .ficha .precio { font-size: 2.2rem; }
+  .ficha .sin-precio { font-size: 1.3rem; }
+  .ofertas { list-style: none; width: 100%; }
+  .ofertas a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 12px; border: 1px solid var(--borde); border-radius: 10px; margin-bottom: 8px; color: var(--texto); text-decoration: none; }
+  .ofertas li:first-child a { border-color: #6ee787; }
+  .ofertas a:hover { border-color: var(--acento); }
+  .ofertas small { display: block; color: var(--suave); font-size: .75rem; font-weight: 400; }
+  .ofertas .monto { text-align: right; font-weight: 700; font-size: 1.15rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .chips span { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 10px; padding: 7px 12px; font-size: .92rem; font-weight: 600; }
+  .chips small { display: block; color: var(--suave); font-weight: 400; font-size: .72rem; }
+  .compra { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .compra p { margin: 0; }
+  .detalle { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0 28px; }
+  ul.caja { padding-left: 38px; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  th, td { text-align: left; padding: 8px 0; border-bottom: 1px solid var(--borde); }
+  th { color: var(--suave); font-weight: 400; width: 40%; }
+  .caja { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; padding: 20px; }
+  .bajo { color: #6ee787; font-weight: 700; font-size: .9rem; margin-bottom: 4px; }
+  #aviso { border-color: #6ee787; margin-bottom: 20px; }
+  .seguido { display: flex; flex-direction: column; gap: 8px; }
+  .seguido .tarjeta { flex: 1; }
+  .secundario { background: none; color: var(--texto); border: 1px solid var(--borde); }
+  .compra .secundario:not([aria-pressed="true"]) { background: var(--acento); color: var(--fondo); border-color: var(--acento); }
+  .secundario[aria-pressed="true"] { border-color: var(--acento); color: var(--acento); }
+  footer { border-top: 1px solid var(--borde); margin-top: 56px; padding: 24px 0 80px; color: var(--suave); font-size: .8rem; }
+  footer p { margin-bottom: 6px; }
+  #abrir-chat { position: fixed; right: 16px; bottom: 16px; z-index: 2; box-shadow: 0 4px 16px #0008; }
+  #chat { position: fixed; right: 16px; bottom: 68px; z-index: 2; width: min(340px, calc(100vw - 32px)); height: min(460px, calc(100vh - 90px)); display: flex; flex-direction: column; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; box-shadow: 0 8px 32px #000a; }
+  .chat-titulo { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--borde); font-weight: 700; }
+  #cerrar-chat { background: none; color: var(--suave); padding: 4px 8px; }
+  #mensajes { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; font-size: .9rem; }
+  .msj { max-width: 85%; padding: 8px 12px; border-radius: 12px; white-space: pre-line; }
+  .msj.bot { align-self: flex-start; background: var(--borde); }
+  .msj.cliente { align-self: flex-end; background: var(--acento); color: var(--fondo); }
+  #form-chat { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--borde); }
+  #texto-chat { flex: 1; min-width: 0; font: inherit; background: var(--fondo); color: var(--texto); border: 1px solid var(--borde); border-radius: 999px; padding: 8px 14px; }
+  @media (max-width: 700px) {
+    header { position: static; }
+    .ficha, .detalle { grid-template-columns: 1fr; }
+    .ficha .foto { height: 260px; }
+    .grilla { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="contenedor">
+    <a class="logo" href="#inicio"><img src="img/logo.svg" alt=""><div>Componentes <span>Buenos Aires</span></div></a>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#productos">Catálogo</a>
+      <a href="#seguidos">Mis seguidos<span id="contador"></span></a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#legales">Legales</a>
+    </nav>
+  </div>
+</header>
+
+<main class="contenedor">
+  <div id="aviso" class="caja" role="status" hidden></div>
+  <div id="vista"></div>
+
+  <section id="nosotros" data-pagina hidden>
+    <h1>Nosotros</h1>
+    <p class="suave">Componentes Buenos Aires sigue precios de hardware para PC gamer: placas de video, procesadores, memorias RAM y licencias de Windows y Office.</p>
+    <p class="suave">Elegís los productos que te interesan y la página te avisa cuando bajan. Acá no se vende nada.</p>
+  </section>
+
+  <section id="contacto" data-pagina hidden>
+    <h1>Contacto</h1>
+    <p class="suave">Para avisar de un precio mal cargado o pedir que sigamos otro producto.</p>
+    <div class="caja suave">
+      <p>Dirección: a confirmar</p>
+      <p>Horarios: a confirmar</p>
+      <p>Correo: a confirmar</p>
+      <p>Redes: a confirmar</p>
+    </div>
+  </section>
+
+  <section id="legales" data-pagina hidden>
+    <h1>Legales</h1>
+    <div class="caja suave">
+      <p>Privacidad y términos: textos pendientes de redacción y revisión.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="contenedor">
+    <p id="fecha"></p>
+    <p>Fotos de Wikimedia Commons:
+      <a href="https://commons.wikimedia.org/wiki/File:2023_Gigabyte_GeForce_RTX_4070_Aero_OC_12GB_(1).jpg">placa de video</a> y
+      <a href="https://commons.wikimedia.org/wiki/File:2023_Pami%C4%99ci_Corsair_Vengeance_RGB.jpg">memorias</a> de Jacek Halicki,
+      <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>;
+      <a href="https://commons.wikimedia.org/wiki/File:AMD_Ryzen_5_7600_top_IMGP6773_smial_wp.jpg">procesador</a> de Smial,
+      <a href="http://artlibre.org/licence/lal/en">Free Art License</a>.
+      <a href="https://commons.wikimedia.org/wiki/File:AMD_Ryzen_7_5700X_1.jpg">Ryzen 7 5700X</a> de Qurren y
+      <a href="https://commons.wikimedia.org/wiki/File:KXRORS_S300_SFF_PC_with_GeForce_RTX_5070_Founders_Edition_next_to_NVIDIA_DGX_Spark_2026_dllu.jpg">RTX 5070</a> de Daniel Lu (dllu),
+      <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>;
+      <a href="https://commons.wikimedia.org/wiki/File:Video_%C3%BCber_die_GeForce_RTX_4060_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_05.png">RTX 4060</a> de 极客湾Geekerwan,
+      <a href="https://commons.wikimedia.org/wiki/File:Video_zum_AMD_Ryzen_7_9800X3D_(ZMASLO)_29.png">Ryzen 7 9800X3D</a> de ZMASLO,
+      <a href="https://commons.wikimedia.org/wiki/File:%D0%92%D1%8B%D0%B1%D0%B8%D1%80%D0%B0%D0%B5%D0%BC_%D0%BB%D1%83%D1%87%D1%88%D0%B8%D0%B9_Ryzen_%D0%A2%D0%B5%D1%81%D1%82_%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%BE%D1%80%D0%BE%D0%B2_%D0%BD%D0%B0_AM4_%D0%B8_AM5-00.19.31.600_(%D0%9C%D0%BE%D0%B9_%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80).png">Ryzen 5 5600</a> de Мой Компьютер,
+      <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a>.
+      Las fotos de la RTX 5070, del Ryzen 5 5600 y del Ryzen 7 9800X3D están recortadas.
+      <a href="https://commons.wikimedia.org/wiki/File:PNY_RTX_5060_at_Computex_2025.jpg">RTX 5060</a> de 4300streetcar (recortada), <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>.
+    </p>
+    <p>Imágenes de la RTX 4060 Ti, RTX 4070 Super, Radeon RX, Ryzen 7 7800X3D, Ripjaws V, Trident Z5, Windows y Office: © NVIDIA, AMD, G.Skill y Microsoft.</p>
+    <p>Foto de la HyperX Fury DDR4: <a href="https://commons.wikimedia.org/wiki/File:HyperX_Fury_DDR4-RAM_20210611_Vorderseite.png">PantheraLeo1359531</a>, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>.</p>
+    <p>Imágenes de los Core i5, Core i7 y Vengeance LPX tomadas de Compra Gamer (© Intel y Corsair). Imagen de la Fury Beast DDR5: © Kingston, tomada de su ficha técnica publicada por RS.</p>
+  </div>
+</footer>
+
+<button id="abrir-chat" type="button" aria-controls="chat" aria-expanded="false">Chat</button>
+<div id="chat" role="dialog" aria-label="Chat de consultas" hidden>
+  <div class="chat-titulo">
+    <span>Asistente automático</span>
+    <button id="cerrar-chat" type="button" aria-label="Cerrar chat">✕</button>
+  </div>
+  <div id="mensajes" aria-live="polite"></div>
+  <form id="form-chat">
+    <input id="texto-chat" type="text" placeholder="Escribí tu consulta" aria-label="Tu consulta" autocomplete="off" maxlength="200">
+    <button type="submit">Enviar</button>
+  </form>
+</div>
+
+<!-- Se genera desde productos.csv con actualizar-catalogo.ps1 -->
+<script>window.DATOS_URL = 'https://gist.githubusercontent.com/pepilicastro/15c490d55ef2891b4d02dd2d5a0ab23a/raw/datos.json';</script>
+<script src="productos.js"></script>
+<script>
+  const categorias = { gpu: 'Placas de video', cpu: 'Procesadores', ram: 'Memorias RAM', licencias: 'Licencias' };
+  let productos = window.PRODUCTOS || [];
+  const svg = trazos => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${trazos}</svg>`;
+  const iconos = {
+    gpu: svg('<path d="M4 10v30M4 13h40v20H4M12 33v5h16v-5"/><circle cx="18" cy="23" r="6"/><circle cx="34" cy="23" r="6"/>'),
+    cpu: svg('<rect x="12" y="12" width="24" height="24" rx="3"/><rect x="19" y="19" width="10" height="10"/><path d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6"/>'),
+    ram: svg('<path d="M4 15h40v16H28v-3h-4v3H4zM10 20v6M17 20v6M24 20v6M31 20v6M38 20v6M9 31v4M15 31v4M33 31v4M39 31v4"/>'),
+    licencias: svg('<circle cx="17" cy="24" r="9"/><circle cx="15" cy="24" r="2"/><path d="M26 24h18v8M37 24v6"/>')
+  };
+
+  const vista = document.getElementById('vista');
+  const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const normalizar = v => v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const pesos = n => '$ ' + n.toLocaleString('es-AR');
+  const valor = o => o.usd ? 'US$ ' + o.usd : pesos(o.pesos);
+  // p.ofertas viene ordenada de la más barata a la más cara.
+  const precio = p => p.ofertas.length ? valor(p.ofertas[0]) + ' (' + p.ofertas[0].tipo.toLowerCase() + ')' : 'Sin precio';
+  const htmlPrecio = p => {
+    const o = p.ofertas[0];
+    return o ? `<p class="precio">${esc(valor(o))}</p><p class="dato">${esc(o.tienda)} · <strong>${o.tipo}</strong></p>`
+      : '<p class="precio sin-precio">Sin precio</p>';
+  };
+  const htmlOfertas = p => p.ofertas.length ? `<ol class="ofertas">${p.ofertas.map(o => `
+    <li><a href="${esc(o.link)}" target="_blank" rel="noopener" title="${esc(o.modelo)}">
+      <span><strong>${esc(o.tienda)}</strong><small>${o.tipo}</small></span>
+      <span class="monto">${esc(valor(o))}${o.usd ? `<small>≈ ${pesos(o.pesos)}</small>` : ''}</span>
+    </a></li>`).join('')}</ol>` : '<p class="precio sin-precio">Sin precio</p>';
+  const foto = p => p.imagen
+    ? `<img class="foto" loading="lazy" style="background:${{ 'img/gpu.jpg': '#cbcbcd', 'img/ram.jpg': '#fff', 'img/hyperx-fury-ddr4.png': '#fff', 'img/oficial-fury-beast-ddr5.jpg': '#fff', 'img/cg-i5-12400f.jpg': '#fff', 'img/cg-i5-14600k.jpg': '#fff', 'img/cg-i7-14700k.jpg': '#fff', 'img/cg-vengeance-lpx.jpg': '#fff', 'img/oficial-ripjaws-v.png': '#fff', 'img/oficial-trident-z5.png': '#fff', 'img/oficial-office-home.jpg': '#f1f1f1', 'img/oficial-office-business.jpg': '#f1f1f1', 'img/oficial-m365-personal.jpg': '#f1f1f1', 'img/ryzen-7-5700x.jpg': '#fff', 'img/oficial-rx-7600.jpg': '#fff', 'img/oficial-rx-7800-xt.jpg': '#fff', 'img/oficial-rx-9070-xt.jpg': '#121212', 'img/oficial-ryzen-7-7800x3d.jpg': '#121212' }[p.imagen] || (p.imagen.endsWith('.svg') ? '#161c2a' : '#000')}" src="${esc(p.imagen)}" alt="${esc(p.nombre)}">`
+    : `<div class="foto dibujo">${iconos[p.categoria]}<small>Foto pendiente</small></div>`;
+  // Seguidos: se guardan en este navegador como { id: precio de referencia }.
+  const CLAVE = 'cba-seguidos-v2';
+  let seguidos = {};
+  try { seguidos = JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch {}
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(seguidos)); } catch {} };
+  const sigue = p => Object.hasOwn(seguidos, p.id);
+  const bajo = p => sigue(p) && p.precio && seguidos[p.id] > p.precio;
+  const textoBajo = p => `Bajó de $ ${seguidos[p.id].toLocaleString('es-AR')} a ${pesos(p.precio)}`;
+
+  const tarjeta = p => `
+    <a class="tarjeta" href="#producto/${esc(p.id)}">${foto(p)}
+      <div class="info">
+        <p class="categoria">${esc(p.marca)}</p>
+        <h3>${esc(p.nombre)}</h3>
+        <p class="dato">${p.specs.slice(0, 2).map(s => esc(s[1])).join(' · ')}</p>
+        ${bajo(p) ? `<p class="bajo">${textoBajo(p)}</p>` : ''}
+        ${htmlPrecio(p)}
+      </div>
+    </a>`;
+  const tarjetas = lista => `<div class="grilla">${lista.map(tarjeta).join('')}</div>`;
+
+  function misSeguidos() {
+    const lista = productos.filter(sigue).sort((a, b) => Boolean(bajo(b)) - Boolean(bajo(a)));
+    return `
+      <h1>Mis seguidos</h1>
+      <p class="suave">Se guardan solo en este navegador. El aviso de que bajó un precio aparece acá, en la página.</p>
+      <br>
+      ${lista.length ? `<div class="grilla">${lista.map(p => `
+        <div class="seguido">${tarjeta(p)}
+          ${bajo(p) ? `<button type="button" data-visto="${esc(p.id)}">Entendido</button>` : ''}
+          <button type="button" class="secundario" data-seguir="${esc(p.id)}">Dejar de seguir</button>
+        </div>`).join('')}</div>`
+      : '<p class="suave">Todavía no seguís ningún producto. Entrá a una ficha y tocá "Seguir precio".</p>'}`;
+  }
+
+  function actualizarAvisos() {
+    document.getElementById('fecha').textContent = window.PRECIOS_FECHA ? 'Actualizado: ' + window.PRECIOS_FECHA + '.' : '';
+    const cantidad = productos.filter(sigue).length;
+    const bajas = productos.filter(bajo);
+    document.getElementById('contador').textContent = cantidad ? ` (${cantidad})` : '';
+    const aviso = document.getElementById('aviso');
+    aviso.hidden = !bajas.length || location.hash === '#seguidos';
+    aviso.innerHTML = `<strong class="bajo">${bajas.length === 1 ? 'Bajó de precio un producto que seguís' : `Bajaron de precio ${bajas.length} productos que seguís`}.</strong> <a href="#seguidos">Ver</a>`;
+  }
+
+  // Si el precio sube (o aparece uno donde no había), pasa a ser la referencia.
+  function revisarSeguidos() {
+    productos.forEach(p => { if (sigue(p) && p.precio && !(seguidos[p.id] >= p.precio)) seguidos[p.id] = p.precio; });
+    guardar();
+  }
+
+  function inicio() {
+    return `
+      <div class="portada">
+        <h1>Seguí el precio de tu próximo hardware</h1>
+        <p class="suave">Marcá lo que te interesa y te avisamos cuando baje de precio.</p>
+        <a class="boton" href="#productos">Ver productos</a>
+      </div>
+      <h2>Categorías</h2>
+      <div class="categorias">${Object.entries(categorias).map(([c, n]) => `
+        <a href="#categoria/${c}">${iconos[c]}${n}<small>${productos.filter(p => p.categoria === c).length} productos</small></a>`).join('')}
+      </div>
+      <h2>Destacados</h2>
+      ${tarjetas(productos.filter(p => p.destacado))}`;
+  }
+
+  function catalogo(actual) {
+    const lista = actual ? productos.filter(p => p.categoria === actual) : productos;
+    const marcas = [...new Set(lista.map(p => p.marca))].sort();
+    const pestana = (ruta, nombre, activa) => `<a href="#${ruta}"${activa ? ' aria-current="page"' : ''}>${nombre}</a>`;
+    vista.innerHTML = `
+      <h1>${actual ? categorias[actual] : 'Catálogo'}</h1>
+      <div class="pestanas">
+        ${pestana('productos', 'Todos', !actual)}
+        ${Object.entries(categorias).map(([c, n]) => pestana('categoria/' + c, n, c === actual)).join('')}
+      </div>
+      <div class="filtros">
+        <input type="search" id="buscar" placeholder="Buscar por nombre o marca" aria-label="Buscar">
+        <select id="marca" aria-label="Marca"><option value="">Todas las marcas</option>${marcas.map(m => `<option>${esc(m)}</option>`).join('')}</select>
+        <select id="orden" aria-label="Orden">
+          <option value="">Destacados primero</option>
+          <option value="menor">Menor precio</option>
+          <option value="mayor">Mayor precio</option>
+        </select>
+      </div>
+      <p class="cantidad suave" id="cantidad" aria-live="polite"></p>
+      <div id="resultados"></div>`;
+
+    const campo = id => document.getElementById(id);
+    function filtrar() {
+      const busqueda = normalizar(campo('buscar').value.trim());
+      const marca = campo('marca').value;
+      const orden = campo('orden').value;
+      const filtrados = lista.filter(p => (!marca || p.marca === marca) && normalizar(p.marca + ' ' + p.nombre).includes(busqueda));
+      filtrados.sort((a, b) => {
+        if (!orden) return b.destacado - a.destacado;
+        const [x, y] = [a.ofertas[0]?.pesos, b.ofertas[0]?.pesos];
+        if (!x || !y) return !x - !y; // sin precio, al final
+        return orden === 'menor' ? x - y : y - x;
+      });
+      campo('cantidad').textContent = filtrados.length + (filtrados.length === 1 ? ' producto' : ' productos');
+      campo('resultados').innerHTML = filtrados.length ? tarjetas(filtrados) : '<p class="suave">No encontramos productos con esos filtros.</p>';
+    }
+    campo('buscar').addEventListener('input', filtrar);
+    campo('marca').addEventListener('change', filtrar);
+    campo('orden').addEventListener('change', filtrar);
+    filtrar();
+  }
+
+  const spec = (p, nombre) => (p.specs.find(s => s[0] === nombre) || [])[1];
+
+  // Avisos de compatibilidad, armados solo con los datos del producto.
+  function compatibilidad(p) {
+    if (p.categoria === 'cpu') {
+      const memoria = { AM4: 'memoria DDR4', AM5: 'memoria DDR5', LGA1700: 'memoria DDR4 o DDR5, según la placa madre' }[spec(p, 'Socket')];
+      return [`Necesita una placa madre con socket ${spec(p, 'Socket')}.`, `Usa ${memoria}.`, 'Puede requerir actualizar el BIOS de la placa madre.',
+        ...(spec(p, 'Video integrado') === 'No' ? ['No tiene video integrado: necesita placa de video.'] : [])];
+    }
+    if (p.categoria === 'gpu') return ['Verificá que entre en tu gabinete.', 'Verificá que tu fuente tenga la potencia y los conectores que pide el fabricante.'];
+    if (p.categoria === 'ram') {
+      const tipo = p.nombre.includes('DDR5') ? 'DDR5' : 'DDR4';
+      return [`Solo funciona en placas madre ${tipo}.`, 'Para llegar a la velocidad indicada hay que activar el perfil XMP o EXPO en el BIOS.'];
+    }
+    return ['La edición y el precio están a confirmar.'];
+  }
+
+  // Misma categoría, ordenados por cercanía de precio.
+  const parecidos = p => productos.filter(x => x.categoria === p.categoria && x !== p)
+    .sort((a, b) => Math.abs((a.ofertas[0]?.pesos || 0) - (p.ofertas[0]?.pesos || 0)) - Math.abs((b.ofertas[0]?.pesos || 0) - (p.ofertas[0]?.pesos || 0)))
+    .slice(0, 4);
+
+  function ficha(p) {
+    const filas = [['Marca', p.marca], ...p.specs];
+    return `
+      <p class="migas"><a href="#productos">Catálogo</a> / <a href="#categoria/${p.categoria}">${categorias[p.categoria]}</a> / <span class="suave">${esc(p.nombre)}</span></p>
+      <div class="ficha">
+        <div class="marco">${foto(p)}</div>
+        <div>
+          <p class="categoria">${esc(p.marca)}</p>
+          <h1>${esc(p.nombre)}</h1>
+          <div class="chips">${p.specs.map(s => `<span><small>${esc(s[0])}</small>${esc(s[1])}</span>`).join('')}</div>
+          <div class="compra">
+            ${htmlOfertas(p)}
+            ${bajo(p) ? `<p class="bajo">${textoBajo(p)}</p>` : ''}
+            <button type="button" class="secundario" data-seguir="${esc(p.id)}" aria-pressed="${sigue(p)}">${sigue(p) ? '✓ Siguiendo el precio' : 'Seguir precio'}</button>
+          </div>
+        </div>
+      </div>
+      <div class="detalle">
+        <div>
+          <h2>Especificaciones</h2>
+          <table>${filas.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>
+        </div>
+        <div>
+          <h2>Compatibilidad</h2>
+          <ul class="caja suave">${compatibilidad(p).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+        </div>
+      </div>
+      <h2>Productos parecidos</h2>
+      ${tarjetas(parecidos(p))}`;
+  }
+
+  function mostrarPagina() {
+    const [ruta, dato] = location.hash.slice(1).split('/');
+    const pagina = [...document.querySelectorAll('[data-pagina]')].find(s => s.id === ruta);
+    const producto = ruta === 'producto' && productos.find(p => p.id === dato);
+    let seccion = 'inicio';
+
+    document.querySelectorAll('[data-pagina]').forEach(s => s.hidden = s !== pagina);
+    vista.hidden = Boolean(pagina);
+
+    if (pagina) seccion = ruta;
+    else if (producto) { vista.innerHTML = ficha(producto); seccion = 'productos'; }
+    else if (ruta === 'categoria' && Object.hasOwn(categorias, dato)) { catalogo(dato); seccion = 'productos'; }
+    else if (ruta === 'productos') { catalogo(); seccion = 'productos'; }
+    else if (ruta === 'seguidos') { vista.innerHTML = misSeguidos(); seccion = 'seguidos'; }
+    else vista.innerHTML = inicio();
+    actualizarAvisos();
+
+    document.querySelectorAll('nav a').forEach(a => {
+      if (a.hash === '#' + seccion) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    document.title = (producto ? producto.nombre + ' · ' : '') + 'Componentes Buenos Aires';
+    window.scrollTo(0, 0);
+  }
+
+  // Chat
+  const chat = document.getElementById('chat');
+  const abrir = document.getElementById('abrir-chat');
+  const mensajes = document.getElementById('mensajes');
+  const texto = document.getElementById('texto-chat');
+
+  function agregar(contenido, quien) {
+    const msj = document.createElement('div');
+    msj.className = 'msj ' + quien;
+    msj.textContent = contenido;
+    mensajes.appendChild(msj);
+    mensajes.scrollTop = mensajes.scrollHeight;
+  }
+
+  function mostrarChat(visible) {
+    chat.hidden = !visible;
+    abrir.setAttribute('aria-expanded', visible);
+    if (!visible) return;
+    if (!mensajes.children.length) {
+      agregar('¡Hola! Soy un asistente automático. Preguntame el precio de un producto o modelo.', 'bot');
+    }
+    texto.focus();
+  }
+
+  const resumen = p => [p.nombre, ...p.ofertas.map(o => o.tienda + ' (' + o.tipo.toLowerCase() + '): ' + valor(o)),
+    ...p.specs.map(([k, v]) => '• ' + k + ': ' + v)].join('\n');
+  const listado = lista => lista.map(p => p.nombre + ': ' + precio(p)).join('\n');
+  const grupos = [
+    [/\b(gpu|placas?|video|graficas?)\b/, 'gpu'],
+    [/\b(cpu|procesador(es)?|micros?)\b/, 'cpu'],
+    [/\b(ram|memorias?)\b/, 'ram'],
+    [/\b(licencias?)\b/, 'licencias']
+  ];
+
+  function responder(consulta) {
+    const limpia = normalizar(consulta);
+    const palabras = limpia.split(/[^a-z0-9]+/).filter(w => w.length > 2 || /\d/.test(w) || w === 'ti' || w === 'xt');
+    // Primero por modelo o marca: gana el que más palabras de la consulta contiene.
+    const puntajes = productos.map(p => {
+      const nombre = normalizar(p.marca + ' ' + p.nombre).split(/[^a-z0-9]+/);
+      return [p, palabras.filter(w => nombre.includes(w)).length];
+    });
+    const mejor = Math.max(0, ...puntajes.map(x => x[1]));
+    if (mejor) {
+      const lista = puntajes.filter(x => x[1] === mejor).map(x => x[0]);
+      return lista.length === 1 ? resumen(lista[0]) : listado(lista);
+    }
+    const grupo = grupos.find(([patron]) => patron.test(limpia));
+    if (grupo) return listado(productos.filter(p => p.categoria === grupo[1]));
+    if (/\b(hola|buenas|buen dia)\b/.test(limpia)) return '¡Hola! ¿De qué producto querés saber el precio?';
+    return 'No tengo respuesta para eso. Probá con el nombre o modelo de un producto.';
+  }
+
+  abrir.addEventListener('click', () => mostrarChat(chat.hidden));
+  document.getElementById('cerrar-chat').addEventListener('click', () => mostrarChat(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') mostrarChat(false); });
+  document.getElementById('form-chat').addEventListener('submit', e => {
+    e.preventDefault();
+    const consulta = texto.value.trim();
+    if (!consulta) return;
+    texto.value = '';
+    agregar(consulta, 'cliente');
+    agregar(responder(consulta), 'bot');
+  });
+  // Redibuja sin mover la pantalla.
+  function repintar() {
+    const altura = window.scrollY;
+    mostrarPagina();
+    window.scrollTo(0, altura);
+  }
+
+  vista.addEventListener('click', e => {
+    const accion = e.target.closest('[data-seguir], [data-visto]');
+    if (!accion) return;
+    const id = accion.dataset.seguir || accion.dataset.visto;
+    const p = productos.find(x => x.id === id);
+    if (accion.dataset.visto) seguidos[id] = p.precio;
+    else if (sigue(p)) delete seguidos[id];
+    else seguidos[id] = p.precio;
+    guardar();
+    repintar();
+    vista.querySelector(`[data-seguir="${id}"]`)?.focus({ preventScroll: true });
+  });
+
+  // Cada 10 minutos vuelve a leer los precios; solo redibuja si cambiaron.
+  // Publicada, los lee de DATOS_URL; en la compu, de productos.js.
+  function usarDatos() {
+    if (JSON.stringify(window.PRODUCTOS) === JSON.stringify(productos)) { revisarSeguidos(); return actualizarAvisos(); }
+    productos = window.PRODUCTOS || [];
+    revisarSeguidos();
+    repintar();
+  }
+  function actualizarPrecios() {
+    if (window.DATOS_URL) {
+      fetch(window.DATOS_URL + '?t=' + Date.now(), { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : Promise.reject())
+        .then(d => { window.PRODUCTOS = d.productos; window.PRECIOS_FECHA = d.fecha; usarDatos(); })
+        .catch(() => {}); // sin conexión, quedan los precios que ya estaban
+      return;
+    }
+    const s = document.createElement('script');
+    s.src = 'productos.js?v=' + Date.now();
+    s.onload = () => { s.remove(); usarDatos(); };
+    s.onerror = () => s.remove();
+    document.body.appendChild(s);
+  }
+  setInterval(actualizarPrecios, 10 * 60 * 1000);
+
+  window.addEventListener('hashchange', mostrarPagina);
+  // Publicada, los precios subidos con la página pueden ser viejos: no se toman como referencia.
+  if (!window.DATOS_URL) revisarSeguidos();
+  mostrarPagina();
+  if (window.DATOS_URL) actualizarPrecios();
+</script>
+</body>
+</html>

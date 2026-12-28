@@ -1294,4 +1294,4 @@ window.PRODUCTOS = [
         "destacado":  false
     }
 ];
-window.PRECIOS_FECHA = '28/12/2026 19:24';
+window.PRECIOS_FECHA = '28/12/2026 20:00';

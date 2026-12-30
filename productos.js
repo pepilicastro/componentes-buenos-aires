@@ -57,12 +57,12 @@ window.PRODUCTOS = [
                           "32 MB"
                       ]
                   ],
-        "precio":  364177,
+        "precio":  398800,
         "ofertas":  [
                         {
                             "tienda":  "Compra Gamer",
                             "tipo":  "Local",
-                            "pesos":  364177,
+                            "pesos":  398800,
                             "link":  "https://compragamer.com/productos?criterio=Procesador%20AMD%20Ryzen%205%207600%205.1GHz%20Turbo%20AM5%20%2B%20Wraith%20Stealth%20Cooler",
                             "modelo":  "Procesador AMD Ryzen 5 7600 5.1GHz Turbo AM5 + Wraith Stealth Cooler"
                         },
@@ -80,6 +80,14 @@ window.PRODUCTOS = [
                             "pesos":  507087,
                             "link":  "https://www.amazon.com/s?k=ryzen+5+7600",
                             "modelo":  "AMD Ryzen 5 7600"
+                        },
+                        {
+                            "tienda":  "eBay",
+                            "tipo":  "Internacional",
+                            "usd":  "241,38",
+                            "pesos":  519329,
+                            "link":  "https://www.ebay.com/itm/336479862752",
+                            "modelo":  "AMD Ryzen 5 7600 3.8GHz (5.1GHz Turbo) 6C/12T AM5 32MB 100-100001015BOX"
                         }
                     ],
         "stock":  "",
@@ -111,10 +119,10 @@ window.PRODUCTOS = [
                         {
                             "tienda":  "eBay",
                             "tipo":  "Internacional",
-                            "usd":  "509,00",
-                            "pesos":  1095114,
-                            "link":  "https://www.ebay.com/itm/358422065327",
-                            "modelo":  "Corsair Vengeance RGB 32GB DDR5 6000 CL36"
+                            "usd":  "430,00",
+                            "pesos":  925145,
+                            "link":  "https://www.ebay.com/itm/900210424761",
+                            "modelo":  "Corsair Vengeance RGB 32GB (2x16GB) DDR5 6000MT/s DIMM AMD EXPO XMP"
                         },
                         {
                             "tienda":  "Amazon",
@@ -233,6 +241,14 @@ window.PRODUCTOS = [
         "precio":  null,
         "ofertas":  [
                         {
+                            "tienda":  "eBay",
+                            "tipo":  "Internacional",
+                            "usd":  "449,99",
+                            "pesos":  968153,
+                            "link":  "https://www.ebay.com/itm/960362067789",
+                            "modelo":  "GIGABYTE GeForce RTX 4060 AERO OC 8GB GDDR6 Graphics Card"
+                        },
+                        {
                             "tienda":  "Amazon",
                             "tipo":  "Internacional",
                             "usd":  "479,99",
@@ -286,6 +302,14 @@ window.PRODUCTOS = [
                             "pesos":  1166005,
                             "link":  "https://www.amazon.com/s?k=msi+rtx+4060+ti+ventus+2x+8g",
                             "modelo":  "MSI RTX 4060 Ti Ventus 2X Black 8G OC"
+                        },
+                        {
+                            "tienda":  "eBay",
+                            "tipo":  "Internacional",
+                            "usd":  "549,95",
+                            "pesos":  1183217,
+                            "link":  "https://www.ebay.com/itm/128258541730",
+                            "modelo":  "New Sealed ASUS GeForce RTX 4060 Ti 8GB OC Dual series Graphic Card"
                         }
                     ],
         "stock":  "",
@@ -317,6 +341,14 @@ window.PRODUCTOS = [
                             "pesos":  2043903,
                             "link":  "https://www.amazon.com/s?k=rtx+4070+super",
                             "modelo":  "RTX 4070 Super (la nueva mas barata segun un rastreador)"
+                        },
+                        {
+                            "tienda":  "eBay",
+                            "tipo":  "Internacional",
+                            "usd":  "983,54",
+                            "pesos":  2116086,
+                            "link":  "https://www.ebay.com/itm/389951026781",
+                            "modelo":  "Gigabyte GeForce RTX 4070 Super 12GB GDDR6X Graphics Card GV-N407SWF3OC-12GD"
                         },
                         {
                             "tienda":  "Newegg",
@@ -357,18 +389,26 @@ window.PRODUCTOS = [
                             "modelo":  "Placa de Video Palit GeForce RTX 5060 Infinity 2 OC V1 8GB GDDR7 128bit PCIe 5.0"
                         },
                         {
-                            "tienda":  "Compra Gamer",
-                            "tipo":  "Local",
-                            "pesos":  952800,
-                            "link":  "https://compragamer.com/productos?criterio=Placa%20de%20Video%20Gigabyte%20GeForce%20RTX%205060%208GB%20GDDR7%20WINDFORCE%20MAX%20OC%20V2",
-                            "modelo":  "Placa de Video Gigabyte GeForce RTX 5060 8GB GDDR7 WINDFORCE MAX OC V2"
-                        },
-                        {
                             "tienda":  "Mexx",
                             "tipo":  "Local",
                             "pesos":  967809,
                             "link":  "https://www.mexx.com.ar/productos-rubro/placas-de-video/52597-placa-de-video-geforce-rtx-5060-8gb-asus-dual-oc-edition.html",
                             "modelo":  "Placa De Video GeForce RTX 5060 8Gb Asus Dual Oc Edition"
+                        },
+                        {
+                            "tienda":  "eBay",
+                            "tipo":  "Internacional",
+                            "usd":  "449,95",
+                            "pesos":  968067,
+                            "link":  "https://www.ebay.com/itm/407462013744",
+                            "modelo":  "PNY GeForce RTX 5060 OC 8GB GDDR7 PCle 5.0 Graphics Card"
+                        },
+                        {
+                            "tienda":  "Compra Gamer",
+                            "tipo":  "Local",
+                            "pesos":  970960,
+                            "link":  "https://compragamer.com/productos?criterio=Placa%20de%20Video%20Gigabyte%20GeForce%20RTX%205060%208GB%20GDDR7%20WINDFORCE%20MAX%20OC%20V2",
+                            "modelo":  "Placa de Video Gigabyte GeForce RTX 5060 8GB GDDR7 WINDFORCE MAX OC V2"
                         },
                         {
                             "tienda":  "Maximus",
@@ -398,21 +438,29 @@ window.PRODUCTOS = [
                           "1440p"
                       ]
                   ],
-        "precio":  1724750,
+        "precio":  1770030,
         "ofertas":  [
+                        {
+                            "tienda":  "eBay",
+                            "tipo":  "Internacional",
+                            "usd":  "699,00",
+                            "pesos":  1503898,
+                            "link":  "https://www.ebay.com/itm/860271154302",
+                            "modelo":  "MSI GeForce RTX 5070 12GB DOCTOR DOOM EDITION OC GDDR7 PCI Express 5.0 ATX Graph"
+                        },
                         {
                             "tienda":  "Compra Gamer",
                             "tipo":  "Local",
-                            "pesos":  1724750,
+                            "pesos":  1770030,
                             "link":  "https://compragamer.com/productos?criterio=Placa%20de%20Video%20Gigabyte%20GeForce%20RTX%205070%2012GB%20GDDR7%20EAGLE%20OC",
                             "modelo":  "Placa de Video Gigabyte GeForce RTX 5070 12GB GDDR7 EAGLE OC"
                         },
                         {
                             "tienda":  "Logg",
                             "tipo":  "Local",
-                            "pesos":  1749999,
-                            "link":  "https://logg.com.ar/ProductDetail/RTX-5070-Infinity-3-12GB",
-                            "modelo":  "Placa de Video Palit GeForce RTX 5070 Infinity 3 12GB GDDR7 192bit PCIe 5.0 SFF"
+                            "pesos":  1799999,
+                            "link":  "https://logg.com.ar/ProductDetail/RTX-5070-Infinity-3-OC-12GB",
+                            "modelo":  "Placa de Video Palit GeForce RTX 5070 Infinity 3 OC 12GB GDDR7 192bit PCIe 5.0"
                         },
                         {
                             "tienda":  "Mexx",
@@ -467,6 +515,14 @@ window.PRODUCTOS = [
                             "modelo":  "XFX Radeon RX 7600 8GB"
                         },
                         {
+                            "tienda":  "eBay",
+                            "tipo":  "Internacional",
+                            "usd":  "449,99",
+                            "pesos":  968153,
+                            "link":  "https://www.ebay.com/itm/128259030499",
+                            "modelo":  "PowerColor Hellhound Radeon RX 7600 8GB OC GDDR6 Video Graphics Card"
+                        },
+                        {
                             "tienda":  "Mexx",
                             "tipo":  "Local",
                             "pesos":  999999,
@@ -511,6 +567,14 @@ window.PRODUCTOS = [
                             "pesos":  1606719,
                             "link":  "https://www.newegg.com/p/pl?d=radeon+rx+7800+xt",
                             "modelo":  "ASRock RX 7800 XT Phantom Gaming"
+                        },
+                        {
+                            "tienda":  "eBay",
+                            "tipo":  "Internacional",
+                            "usd":  "894,98",
+                            "pesos":  1925549,
+                            "link":  "https://www.ebay.com/itm/227324307511",
+                            "modelo":  "Sapphire Pulse Radeon RX 7800 XT 16GB GDDR6 11330-02-20G PCIe 4.0 x16 Video Card"
                         }
                     ],
         "stock":  "",
@@ -548,6 +612,14 @@ window.PRODUCTOS = [
                             "pesos":  1999999,
                             "link":  "https://logg.com.ar/ProductDetail/RX-9070-XT-REAPER-16GB",
                             "modelo":  "Placa de Video PowerColor Radeon RX 9070 XT Reaper 16GB GDDR6 256bit PCIe 5.0"
+                        },
+                        {
+                            "tienda":  "eBay",
+                            "tipo":  "Internacional",
+                            "usd":  "1019,00",
+                            "pesos":  2192378,
+                            "link":  "https://www.ebay.com/itm/336970391869",
+                            "modelo":  "GIGABYTE Gaming Radeon RX 9070 XT 16GB GV-R9070XTGAMING OC-16GD **BRAND NEW**"
                         },
                         {
                             "tienda":  "Maximus",
@@ -592,6 +664,14 @@ window.PRODUCTOS = [
                             "modelo":  "AMD Ryzen 5 5600 con cooler Wraith Stealth"
                         },
                         {
+                            "tienda":  "eBay",
+                            "tipo":  "Internacional",
+                            "usd":  "135,00",
+                            "pesos":  290452,
+                            "link":  "https://www.ebay.com/itm/336926139289",
+                            "modelo":  "AMD Ryzen 5 5600 6-Core Socket AM4 3.5GHz 32MB L3 CPU 100-100000927BOX"
+                        },
+                        {
                             "tienda":  "Newegg",
                             "tipo":  "Internacional",
                             "usd":  "145,99",
@@ -632,12 +712,20 @@ window.PRODUCTOS = [
                           "32 MB"
                       ]
                   ],
-        "precio":  367900,
+        "precio":  383500,
         "ofertas":  [
+                        {
+                            "tienda":  "eBay",
+                            "tipo":  "Internacional",
+                            "usd":  "168,99",
+                            "pesos":  363582,
+                            "link":  "https://www.ebay.com/itm/389829208708",
+                            "modelo":  "AMD Ryzen 7 5700X 8-Core 16-Thread 3.4GHz Socket AM4 CPU Processor"
+                        },
                         {
                             "tienda":  "Compra Gamer",
                             "tipo":  "Local",
-                            "pesos":  367900,
+                            "pesos":  383500,
                             "link":  "https://compragamer.com/productos?criterio=Procesador%20AMD%20Ryzen%207%205700X%204.6GHz%20Turbo%20AM4%20-%20No%20incluye%20Cooler",
                             "modelo":  "Procesador AMD Ryzen 7 5700X 4.6GHz Turbo AM4 - No incluye Cooler"
                         },
@@ -647,13 +735,6 @@ window.PRODUCTOS = [
                             "pesos":  383769,
                             "link":  "https://www.mexx.com.ar/productos-rubro/procesadores/42712-procesador-amd-ryzen-7-5700x-4.6-ghz-am4-(sin-cooler).html",
                             "modelo":  "Procesador Amd Ryzen 7 5700X 4.6 Ghz - AM4 (Sin Cooler)"
-                        },
-                        {
-                            "tienda":  "Logg",
-                            "tipo":  "Local",
-                            "pesos":  394999,
-                            "link":  "https://logg.com.ar/ProductDetail/Ryzen-7-5700X-WOF",
-                            "modelo":  "Procesador AMD Ryzen 7 5700X 4.6GHz 32MB Zen3 AM4"
                         },
                         {
                             "tienda":  "Maximus",
@@ -687,14 +768,15 @@ window.PRODUCTOS = [
                           "96 MB"
                       ]
                   ],
-        "precio":  695993,
+        "precio":  719999,
         "ofertas":  [
                         {
-                            "tienda":  "Compra Gamer",
-                            "tipo":  "Local",
-                            "pesos":  695993,
-                            "link":  "https://compragamer.com/productos?criterio=Procesador%20AMD%20Ryzen%207%207800X3D%205.0GHz%20Turbo%20AM5%20-%20No%20incluye%20cooler",
-                            "modelo":  "Procesador AMD Ryzen 7 7800X3D 5.0GHz Turbo AM5 - No incluye cooler"
+                            "tienda":  "eBay",
+                            "tipo":  "Internacional",
+                            "usd":  "256,77",
+                            "pesos":  552441,
+                            "link":  "https://www.ebay.com/itm/920081175176",
+                            "modelo":  "AMD Ryzen 7 7800X3D 8-Core 16-Thread Desktop Processor – Brand New Sealed"
                         },
                         {
                             "tienda":  "Logg",
@@ -702,6 +784,13 @@ window.PRODUCTOS = [
                             "pesos":  719999,
                             "link":  "https://logg.com.ar/ProductDetail/Ryzen-7-7800X3D-WOF",
                             "modelo":  "Procesador AMD Ryzen 7 7800X3D 5GHz 96MB Gráficos Radeon Zen4 AM5"
+                        },
+                        {
+                            "tienda":  "Compra Gamer",
+                            "tipo":  "Local",
+                            "pesos":  773900,
+                            "link":  "https://compragamer.com/productos?criterio=Procesador%20AMD%20Ryzen%207%207800X3D%205.0GHz%20Turbo%20AM5%20-%20No%20incluye%20cooler",
+                            "modelo":  "Procesador AMD Ryzen 7 7800X3D 5.0GHz Turbo AM5 - No incluye cooler"
                         },
                         {
                             "tienda":  "Integrados Argentinos",
@@ -742,14 +831,36 @@ window.PRODUCTOS = [
                           "96 MB"
                       ]
                   ],
-        "precio":  813760,
+        "precio":  868900,
         "ofertas":  [
+                        {
+                            "tienda":  "eBay",
+                            "tipo":  "Internacional",
+                            "usd":  "354,00",
+                            "pesos":  761631,
+                            "link":  "https://www.ebay.com/itm/377763494099",
+                            "modelo":  "AMD RYZEN 7 9800X3D 8-Core, 16-Thread Desktop Processor - NEW"
+                        },
                         {
                             "tienda":  "Compra Gamer",
                             "tipo":  "Local",
-                            "pesos":  813760,
+                            "pesos":  868900,
                             "link":  "https://compragamer.com/productos?criterio=Procesador%20AMD%20Ryzen%207%209800X3D%205.2GHz%20Turbo%20AM5%20-%20No%20Incluye%20Cooler",
                             "modelo":  "Procesador AMD Ryzen 7 9800X3D 5.2GHz Turbo AM5 - No Incluye Cooler"
+                        },
+                        {
+                            "tienda":  "Logg",
+                            "tipo":  "Local",
+                            "pesos":  919999,
+                            "link":  "https://logg.com.ar/ProductDetail/Ryzen-7-9800X3D-WOF",
+                            "modelo":  "Procesador AMD Ryzen 7 9800X3D 5.2GHz 3D V-Cache 96MB Gráficos Radeon Zen5 AM5"
+                        },
+                        {
+                            "tienda":  "Mexx",
+                            "tipo":  "Local",
+                            "pesos":  934099,
+                            "link":  "https://www.mexx.com.ar/productos-rubro/procesadores/48630-procesador-amd-ryzen-7-9800x3d-5.2-ghz-am5-(sin-cooler).html",
+                            "modelo":  "Procesador Amd Ryzen 7 9800X3D 5.2 Ghz - AM5 (Sin Cooler)"
                         },
                         {
                             "tienda":  "Maximus",
@@ -757,13 +868,6 @@ window.PRODUCTOS = [
                             "pesos":  988092,
                             "link":  "https://www.maximus.com.ar/Producto/Micro-AMD-Ryzen-7-9800X3D-52-Ghz-AM5/ITEM=15683/maximus.aspx",
                             "modelo":  "Micro AMD Ryzen 7 9800X3D 5.2 Ghz AM5"
-                        },
-                        {
-                            "tienda":  "Logg",
-                            "tipo":  "Local",
-                            "pesos":  999999,
-                            "link":  "https://logg.com.ar/ProductDetail/Ryzen-7-9800X3D-WOF",
-                            "modelo":  "Procesador AMD Ryzen 7 9800X3D 5.2GHz 3D V-Cache 96MB Gráficos Radeon Zen5 AM5"
                         }
                     ],
         "stock":  "",
@@ -798,6 +902,14 @@ window.PRODUCTOS = [
                             "pesos":  229900,
                             "link":  "https://compragamer.com/productos?criterio=Procesador%20Intel%20Core%20i5%2012400F%204.4GHz%20Turbo%20Socket%201700%20Alder%20Lake",
                             "modelo":  "Procesador Intel Core i5 12400F 4.4GHz Turbo Socket 1700 Alder Lake"
+                        },
+                        {
+                            "tienda":  "eBay",
+                            "tipo":  "Internacional",
+                            "usd":  "119,99",
+                            "pesos":  258158,
+                            "link":  "https://www.ebay.com/itm/920150064587",
+                            "modelo":  "Intel Core i5 12400F 2.5 GHz 6-core 12 Gen 18 MB cache"
                         },
                         {
                             "tienda":  "Amazon",
@@ -861,6 +973,14 @@ window.PRODUCTOS = [
                             "modelo":  "Procesador Intel Core i5 14600K 5.3GHz Turbo Socket 1700 Raptor Lake"
                         },
                         {
+                            "tienda":  "eBay",
+                            "tipo":  "Internacional",
+                            "usd":  "219,97",
+                            "pesos":  473265,
+                            "link":  "https://www.ebay.com/itm/198878472645",
+                            "modelo":  "Intel Core i5-14600K 14th Gen 14-Core Unlocked Desktop CPU LGA1700 24MB Cache"
+                        },
+                        {
                             "tienda":  "Newegg",
                             "tipo":  "Internacional",
                             "usd":  "234,97",
@@ -899,6 +1019,14 @@ window.PRODUCTOS = [
                   ],
         "precio":  699800,
         "ofertas":  [
+                        {
+                            "tienda":  "eBay",
+                            "tipo":  "Internacional",
+                            "usd":  "304,99",
+                            "pesos":  656186,
+                            "link":  "https://www.ebay.com/itm/267857303989",
+                            "modelo":  "Intel Core i7-14700K processor - 20 cores (8 P-cores + 12 E-core) BRAND NEW"
+                        },
                         {
                             "tienda":  "Amazon",
                             "tipo":  "Internacional",
@@ -958,10 +1086,10 @@ window.PRODUCTOS = [
                         {
                             "tienda":  "eBay",
                             "tipo":  "Internacional",
-                            "usd":  "125,00",
-                            "pesos":  268938,
-                            "link":  "https://www.ebay.com/p/9031974834",
-                            "modelo":  "Corsair Vengeance LPX CMK16GX4M2B3200C16"
+                            "usd":  "118,75",
+                            "pesos":  255491,
+                            "link":  "https://www.ebay.com/itm/900002105788",
+                            "modelo":  "Corsair Vengeance LPX  16GB 2x8GB DDR4 3200 MHz"
                         },
                         {
                             "tienda":  "Newegg",
@@ -1007,12 +1135,12 @@ window.PRODUCTOS = [
         "precio":  null,
         "ofertas":  [
                         {
-                            "tienda":  "Walmart",
+                            "tienda":  "eBay",
                             "tipo":  "Internacional",
-                            "usd":  "179,99",
-                            "pesos":  387248,
-                            "link":  "https://business.walmart.com/ip/Kingston-FURY-Beast-16GB-2x8GB-3200MHz-DDR4-CL16-Desktop-Memory-Kit-of-2-KF432C16BBK2-16/316372856",
-                            "modelo":  "Kingston Fury Beast KF432C16BBK2/16"
+                            "usd":  "165,00",
+                            "pesos":  354998,
+                            "link":  "https://www.ebay.com/itm/306985401974",
+                            "modelo":  "NEW Kingston FURY Beast RGB 16GB (2x8GB) DDR4 3200MHz CL16 RAM Kit Sealed"
                         },
                         {
                             "tienda":  "Best Buy",
@@ -1020,6 +1148,14 @@ window.PRODUCTOS = [
                             "usd":  "179,99",
                             "pesos":  387248,
                             "link":  "https://www.bestbuy.com/site/searchpage.jsp?st=KF432C16BBK2%2F16",
+                            "modelo":  "Kingston Fury Beast KF432C16BBK2/16"
+                        },
+                        {
+                            "tienda":  "Walmart",
+                            "tipo":  "Internacional",
+                            "usd":  "179,99",
+                            "pesos":  387248,
+                            "link":  "https://business.walmart.com/ip/Kingston-FURY-Beast-16GB-2x8GB-3200MHz-DDR4-CL16-Desktop-Memory-Kit-of-2-KF432C16BBK2-16/316372856",
                             "modelo":  "Kingston Fury Beast KF432C16BBK2/16"
                         },
                         {
@@ -1074,6 +1210,14 @@ window.PRODUCTOS = [
                             "modelo":  "G.Skill Ripjaws V (F4-3600C18D-16GVK)"
                         },
                         {
+                            "tienda":  "eBay",
+                            "tipo":  "Internacional",
+                            "usd":  "120,00",
+                            "pesos":  258180,
+                            "link":  "https://www.ebay.com/itm/178326570051",
+                            "modelo":  "G.SKILL Ripjaws V 16GB (2x8GB) DDR4-3600 PC4-28800 288-Pin DIMM"
+                        },
+                        {
                             "tienda":  "Newegg",
                             "tipo":  "Internacional",
                             "usd":  "134,99",
@@ -1109,20 +1253,20 @@ window.PRODUCTOS = [
         "precio":  null,
         "ofertas":  [
                         {
-                            "tienda":  "eBay",
-                            "tipo":  "Internacional",
-                            "usd":  "499,00",
-                            "pesos":  1073598,
-                            "link":  "https://ramradar.app/product/B0DCKBGBTP",
-                            "modelo":  "Kingston Fury Beast KF560C36BBE2K2-32"
-                        },
-                        {
                             "tienda":  "Amazon",
                             "tipo":  "Internacional",
                             "usd":  "679,99",
                             "pesos":  1462998,
                             "link":  "https://www.amazon.com/s?k=KF560C36BBE2K2-32",
                             "modelo":  "Kingston Fury Beast 32 GB DDR5 KF560C36BBE2K2-32"
+                        },
+                        {
+                            "tienda":  "eBay",
+                            "tipo":  "Internacional",
+                            "usd":  "700,49",
+                            "pesos":  1507104,
+                            "link":  "https://www.ebay.com/itm/306734136007",
+                            "modelo":  "Kingston FURY Beast 32GB (2 x 16GB) DDR5 6000 (PC5 48000) Memory (Desktop Memory"
                         },
                         {
                             "tienda":  "Newegg",
@@ -1159,6 +1303,14 @@ window.PRODUCTOS = [
                   ],
         "precio":  null,
         "ofertas":  [
+                        {
+                            "tienda":  "eBay",
+                            "tipo":  "Internacional",
+                            "usd":  "499,00",
+                            "pesos":  1073598,
+                            "link":  "https://www.ebay.com/itm/287659259508",
+                            "modelo":  "BRAND NEW G.SKILL TRIDENT Z5 RGB 32GB (2 x 16GB) DDR5 CL36 6000MHZ RAM MEMORY"
+                        },
                         {
                             "tienda":  "Newegg",
                             "tipo":  "Internacional",
@@ -1294,4 +1446,4 @@ window.PRODUCTOS = [
         "destacado":  false
     }
 ];
-window.PRECIOS_FECHA = '28/12/2026 20:00';
+window.PRECIOS_FECHA = '30/12/2026 19:11';

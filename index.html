@@ -108,6 +108,7 @@
   }
   .vendedores b { text-align: right; }
   .vendedores b small { display: block; margin: 0; font-weight: 400; opacity: .7; }
+  #en-ebay { font: inherit; font-size: .92rem; font-weight: 700; cursor: pointer; background: var(--acento); color: #06231f; border: 0; border-radius: 10px; padding: 9px 16px; }
 </style>
 </head>
 <body>
@@ -305,6 +306,7 @@
       </div>
       <div class="filtros">
         <input type="search" id="buscar" placeholder="Buscar por nombre o marca" aria-label="Buscar">
+        <button type="button" id="en-ebay">Buscar en eBay</button>
         <select id="marca" aria-label="Marca"><option value="">Todas las marcas</option>${marcas.map(m => `<option>${esc(m)}</option>`).join('')}</select>
         <select id="orden" aria-label="Orden">
           <option value="">Destacados primero</option>
@@ -316,6 +318,12 @@
       <div id="resultados"></div>`;
 
     const campo = id => document.getElementById(id);
+    // Abre eBay en otra pestaña con lo escrito en el buscador.
+    campo('en-ebay').addEventListener('click', () => {
+      const q = campo('buscar').value.trim();
+      if (!q) return campo('buscar').focus();
+      window.open('https://www.ebay.com/sch/i.html?_nkw=' + encodeURIComponent(q), '_blank', 'noopener');
+    });
     function filtrar() {
       const busqueda = normalizar(campo('buscar').value.trim());
       const marca = campo('marca').value;

@@ -109,6 +109,7 @@
   .vendedores b { text-align: right; }
   .vendedores b small { display: block; margin: 0; font-weight: 400; opacity: .7; }
   #en-ebay { font: inherit; font-size: .92rem; font-weight: 700; cursor: pointer; background: var(--acento); color: #06231f; border: 0; border-radius: 10px; padding: 9px 16px; }
+  .actualizado { color: var(--suave); font-size: .72rem; margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -215,15 +216,17 @@
   const monto = o => esc(pesos(o.pesos)) + (o.usd ? `<small>US$ ${esc(o.usd)}</small>` : '');
   // p.ofertas viene ordenada de la más barata a la más cara.
   const precio = p => p.ofertas.length ? valor(p.ofertas[0]) + ' (' + p.ofertas[0].tipo.toLowerCase() + ')' : 'Sin precio';
+  const textoFecha = () => window.PRECIOS_FECHA ? 'Última actualización: ' + window.PRECIOS_FECHA : '';
+  const cartelFecha = () => `<p class="actualizado">${esc(textoFecha())}</p>`;
   // En las tarjetas, todos los vendedores juntos (la tarjeta entera ya es un enlace).
   const listaTarjeta = p => p.ofertas.length ? `<ol class="vendedores">${p.ofertas.map(o => `
-    <li><span>${esc(o.tienda)}<small>${o.tipo}</small></span><b>${monto(o)}</b></li>`).join('')}</ol>`
+    <li><span>${esc(o.tienda)}<small>${o.tipo}</small></span><b>${monto(o)}</b></li>`).join('')}</ol>${cartelFecha()}`
     : '<p class="precio sin-precio">Sin precio</p>';
   const htmlOfertas = p => p.ofertas.length ? `<ol class="ofertas">${p.ofertas.map(o => `
     <li><a href="${esc(o.link)}" target="_blank" rel="noopener" title="${esc(o.modelo)}">
       <span><strong>${esc(o.tienda)}</strong><small>${o.tipo}</small></span>
       <span class="monto">${monto(o)}</span>
-    </a></li>`).join('')}</ol>` : '<p class="precio sin-precio">Sin precio</p>';
+    </a></li>`).join('')}</ol>${cartelFecha()}` : '<p class="precio sin-precio">Sin precio</p>';
   const foto = p => p.imagen
     ? `<img class="foto" loading="lazy" style="background:${{ 'img/gpu.jpg': '#cbcbcd', 'img/ram.jpg': '#fff', 'img/hyperx-fury-ddr4.png': '#fff', 'img/oficial-fury-beast-ddr5.jpg': '#fff', 'img/cg-i5-12400f.jpg': '#fff', 'img/cg-i5-14600k.jpg': '#fff', 'img/cg-i7-14700k.jpg': '#fff', 'img/cg-vengeance-lpx.jpg': '#fff', 'img/oficial-ripjaws-v.png': '#fff', 'img/oficial-trident-z5.png': '#fff', 'img/oficial-office-home.jpg': '#f1f1f1', 'img/oficial-office-business.jpg': '#f1f1f1', 'img/oficial-m365-personal.jpg': '#f1f1f1', 'img/ryzen-7-5700x.jpg': '#fff', 'img/oficial-rx-7600.jpg': '#fff', 'img/oficial-rx-7800-xt.jpg': '#fff', 'img/oficial-rx-9070-xt.jpg': '#121212', 'img/oficial-ryzen-7-7800x3d.jpg': '#121212' }[p.imagen] || (p.imagen.endsWith('.svg') ? '#161c2a' : '#000')}" src="${esc(p.imagen)}" alt="${esc(p.nombre)}">`
     : `<div class="foto dibujo">${iconos[p.categoria]}<small>Foto pendiente</small></div>`;
@@ -263,6 +266,7 @@
   }
 
   function actualizarAvisos() {
+    document.querySelectorAll('.actualizado').forEach(e => e.textContent = textoFecha());
     document.getElementById('fecha').textContent = window.PRECIOS_FECHA ? 'Actualizado: ' + window.PRECIOS_FECHA + '.' : '';
     if (dolar) document.getElementById('fecha').textContent += ' Dólar tarjeta: ' + pesos(dolar) + '.';
     const cantidad = productos.filter(sigue).length;
